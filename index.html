@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado da Consulta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial; background: #0f111a; color: white; padding: 20px; }
+        .card {
+            background: #1e2235;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        h2 { margin-top: 0; }
+        p { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="card" id="dados"></div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // Pega parâmetros enviados na URL
+        const params = new URLSearchParams(window.location.search);
+        const resultado = decodeURIComponent(params.get("dados") || "");
+
+        document.getElementById("dados").innerHTML = "<pre>" + resultado + "</pre>";
+    </script>
+</body>
+</html>
